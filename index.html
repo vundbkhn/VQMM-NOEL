@@ -102,44 +102,39 @@ html,body{
 
 #snow{position:fixed;inset:0;pointer-events:none;z-index:4}
 
-/* Thanh nút điều khiển bên dưới (Nhạc - Lịch sử - Cài đặt) */
+/* Thanh nút điều khiển bên dưới (chỉ UI icon phẳng, không text, không drop-shadow) */
 #dock{
-  position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
+  position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));
   transform:translateX(-50%);z-index:8;
-  display:flex;align-items:center;justify-content:center;gap:16px;
-  padding:8px 18px;border-radius:999px;
-  background:rgba(255,255,255,.42);
-  border:1.5px solid rgba(255,255,255,.82);
-  box-shadow:0 10px 26px rgba(18,92,175,.22),inset 0 1px 0 rgba(255,255,255,.9);
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.45);
+  border:1.5px solid rgba(255,255,255,.85);
+  box-shadow:none;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
 .dock-btn{
   appearance:none;border:0;background:transparent;padding:0;margin:0;
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  cursor:pointer;font-family:'Roboto',sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
 }
 .dock-ico{
   width:46px;height:46px;border-radius:50%;
   background:linear-gradient(180deg,#6fc3ff 0%,#2583e6 100%);
   border:2.5px solid #ffffff;
-  box-shadow:0 4px 0 #1762b8,0 7px 14px rgba(20,90,170,.32);
+  box-shadow:none;
   display:flex;align-items:center;justify-content:center;
-  transition:transform .14s ease,box-shadow .14s ease,background .2s ease;
+  transition:transform .14s ease,background .2s ease;
 }
 .dock-btn:active .dock-ico{
-  transform:translateY(3px);
-  box-shadow:0 1px 0 #1762b8,0 3px 8px rgba(20,90,170,.28);
+  transform:scale(.93);
+  box-shadow:none;
 }
 .dock-btn.muted .dock-ico{
   background:linear-gradient(180deg,#9ebbd6 0%,#6d91b5 100%);
-  box-shadow:0 4px 0 #4e6f91,0 6px 12px rgba(40,75,115,.22);
+  box-shadow:none;
 }
-.dock-ico svg{width:22px;height:22px;display:block}
-.dock-lbl{
-  font-size:12px;font-weight:700;letter-spacing:.2px;
-  color:#1458b3;line-height:1.1;
-  text-shadow:0 1px 0 rgba(255,255,255,.85);
-}
+.dock-ico svg{width:22px;height:22px;display:block;filter:none}
 
 /* Lớp phủ Popup */
 .ov{
@@ -153,31 +148,20 @@ html,body{
   background:linear-gradient(180deg,#f7fcff 0%,#dcefff 100%);
   border:5px solid #44a4f2;border-radius:28px;
   box-shadow:0 0 0 4px #ffffff,0 20px 50px rgba(8,54,125,.45);
-  padding:20px 20px 22px;text-align:center;color:#175ec2;
+  padding:24px 20px 22px;text-align:center;color:#175ec2;
   animation:pop .42s cubic-bezier(.2,1.45,.4,1);
 }
 @keyframes pop{0%{transform:scale(.45);opacity:0}100%{transform:scale(1);opacity:1}}
 
-/* Ruy-băng tiêu đề popup trúng thưởng sạch sẽ, cân đối */
-.rib{
-  display:inline-flex;align-items:center;justify-content:center;
-  margin:-36px auto 0;padding:10px 30px;
-  background:linear-gradient(180deg,#5ab7ff 0%,#2481e4 100%);
-  border:3px solid #ffffff;border-radius:999px;
-  color:#ffe359;font-family:'Roboto',sans-serif;
-  font-size:22px;font-weight:900;letter-spacing:1px;line-height:1.1;
-  box-shadow:0 5px 0 #165cb0,0 10px 18px rgba(16,74,150,.32);
-  text-shadow:0 2px 3px rgba(13,60,126,.55);
-}
 .mas{
-  width:110px;height:110px;margin:14px auto 0;display:block;
+  width:146px;height:146px;margin:2px auto 0;display:block;
   border:4px solid #ffffff;border-radius:50%;
   box-shadow:0 0 0 4px #ff8fb8,0 8px 18px rgba(20,75,145,.22);
   animation:bob 1.5s ease-in-out infinite;
 }
 @keyframes bob{50%{transform:translateY(-5px) rotate(2.5deg)}}
 .sub{
-  margin:12px 0 8px;font-size:17px;font-weight:700;color:#236ec9;
+  margin:14px 0 8px;font-size:17px;font-weight:700;color:#236ec9;
 }
 
 /* Khung hiển thị phần thưởng sạch sẽ, sắc nét */
@@ -270,7 +254,7 @@ html,body{
 .he{text-align:center;color:#5289c7;font-weight:700;font-size:15px;padding:22px 0}
 
 #toast{
-  position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));
+  position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));
   transform:translateX(-50%);background:rgba(16,72,148,.94);color:#ffffff;
   padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;
   z-index:40;opacity:0;transition:.28s;pointer-events:none;white-space:nowrap;
@@ -299,19 +283,16 @@ html,body{
 <div id="dock">
   <button type="button" class="dock-btn" id="btn-music" aria-label="Bật tắt nhạc nền">
     <span class="dock-ico" id="ico-music"></span>
-    <span class="dock-lbl" id="lbl-music">Nhạc</span>
   </button>
   <button type="button" class="dock-btn" id="hist" aria-label="Lịch sử quay">
     <span class="dock-ico">
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
     </span>
-    <span class="dock-lbl">Lịch sử</span>
   </button>
   <button type="button" class="dock-btn" id="gear" aria-label="Cài đặt">
     <span class="dock-ico">
       <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5a.5.5 0 0 0 .6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.2.4.5.4h4c.3 0 .5-.2.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
     </span>
-    <span class="dock-lbl">Cài đặt</span>
   </button>
 </div>
 
@@ -319,7 +300,6 @@ html,body{
 
 <div class="ov" id="pop">
   <div class="card">
-    <div class="rib">CHÚC MỪNG</div>
     <img class="mas" src="mascot.png" alt="">
     <div class="sub">Bạn đã trúng</div>
     <div class="prize-box"><div class="prize" id="pz"></div></div>
@@ -354,7 +334,7 @@ html,body{
 <div id="toast"></div>
 
 <script>
-const APP_VERSION='1.2.0';
+const APP_VERSION='1.3.0';
 // ===== CẤU HÌNH TỈ LỆ (tổng không cần = 100) — thứ tự theo chiều kim đồng hồ từ ô trên cùng =====
 const PRIZES=[
   {t:'10K',w:5},
@@ -400,13 +380,12 @@ for(let i=0;i<8;i++){
 // Tối ưu tỉ lệ hiển thị liền lạc cho iPhone 19.5:9 và các màn hình khác
 function fit(){
   const vw=innerWidth,vh=innerHeight;
-  const dockReserve=Math.max(84,vh*0.095);
+  const dockReserve=Math.max(72,vh*0.08);
   const availH=Math.max(320,vh-dockReserve);
   const s=Math.min(vw/W,availH/H);
   const sw=W*s,sh=H*s;
   st.style.width=sw+'px';
   st.style.height=sh+'px';
-  // Căn giữa phần sân khấu trong không gian phía trên thanh nút dưới
   const topPos=Math.max(0,(availH-sh)*0.55);
   st.style.top=topPos+'px';
   st.style.fontSize=sw/100+'px';
@@ -426,7 +405,6 @@ function syncSw(){
   const bm=$('btn-music');
   bm.classList.toggle('muted',!cfg.music);
   $('ico-music').innerHTML=cfg.music?SVG_MUSIC_ON:SVG_MUSIC_OFF;
-  $('lbl-music').textContent=cfg.music?'Nhạc bật':'Nhạc tắt';
 }
 $('ver').textContent='v'+APP_VERSION;
 syncSw();
@@ -599,7 +577,6 @@ function buildWheel(){
         lines=[w.slice(0,b).join(' '),w.slice(b).join(' ')];
       }
     }
-    // Hướng dọc theo bán kính từng ô giống chữ 30K (luôn thuận chiều đọc, cân đối chính giữa)
     const rot=th<=180?(th-90):(th-270);
     const rr=224;
     const fs=money?56:25;
