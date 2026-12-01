@@ -3,13 +3,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Merden VQMM">
-<meta name="theme-color" content="#9fd3f5"><title>Merden - Santa Trao Quà</title>
+<meta name="theme-color" content="#9fd3f5"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700;800;900&display=swap" rel="stylesheet"><title>Merden - Santa Trao Quà</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-html,body{margin:0;height:100%;background:#9fd3f5;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-family:"Arial Rounded MT Bold","Avenir Next",-apple-system,system-ui,sans-serif}
+html,body{margin:0;height:100%;background:#9fd3f5;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-family:Roboto,Arial,"Helvetica Neue",sans-serif}
 #stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:url(bg.jpg) center/100% 100%}
 #stage>*{position:absolute}
-#wheel{will-change:transform;shape-rendering:geometricPrecision}#wheel text{font-family:"Arial Rounded MT Bold","Avenir Next",-apple-system,system-ui,sans-serif;font-weight:900}#hub{pointer-events:none}#ptr{will-change:transform}
+#wheel{will-change:transform;shape-rendering:geometricPrecision}#wheel text{font-family:Roboto,Arial,"Helvetica Neue",sans-serif;font-weight:900}#hub{pointer-events:none}#ptr{will-change:transform}
 #hit{border-radius:50%;cursor:pointer;animation:pulse 1.6s ease-in-out infinite;box-shadow:0 0 0 0 rgba(255,255,255,.7)}
 #hit.off{animation:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 4.5em rgba(255,255,255,0)}}
@@ -17,8 +17,8 @@ html,body{margin:0;height:100%;background:#9fd3f5;overflow:hidden;touch-action:m
 .lt.b{animation-delay:-.5s}.fast .lt{animation-duration:.3s}
 @keyframes bl{0%,100%{opacity:.1;scale:.6}50%{opacity:1;scale:1.2}}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:5}
-#gear,#hist{border-radius:50%;background:linear-gradient(#7cc8ff,#2f8be8);border:.5em solid #fff;box-shadow:0 .4em 1em rgba(20,90,170,.45);display:flex;align-items:center;justify-content:center;z-index:6;box-sizing:border-box}
-#gear svg,#hist svg{width:62%;height:62%}
+#gear,#hist,#musicBtn{border-radius:50%;background:linear-gradient(#7cc8ff,#2f8be8);border:.5em solid #fff;box-shadow:0 .4em 1em rgba(20,90,170,.45);display:flex;align-items:center;justify-content:center;z-index:6;box-sizing:border-box}
+#gear svg,#hist svg,#musicBtn svg{width:62%;height:62%}#musicBtn{background:linear-gradient(#7cc8ff,#2f8be8);border:.5em solid #fff;box-shadow:0 .4em 1em rgba(20,90,170,.45);display:flex;align-items:center;justify-content:center;z-index:6;box-sizing:border-box}#gear,#hist,#musicBtn{cursor:pointer}
 .ov{position:fixed;inset:0;background:rgba(20,70,130,.55);display:none;align-items:center;justify-content:center;z-index:20;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .ov.on{display:flex}
 .card{position:relative;width:86%;max-width:420px;box-sizing:border-box;background:linear-gradient(#f4fbff,#d6eeff);border:6px solid #3fa0f0;border-radius:28px;box-shadow:0 0 0 5px #fff,0 18px 50px rgba(0,60,140,.5);padding:0 18px 22px;text-align:center;color:#1b6fd0;animation:pop .55s cubic-bezier(.2,1.5,.4,1)}
@@ -27,20 +27,20 @@ html,body{margin:0;height:100%;background:#9fd3f5;overflow:hidden;touch-action:m
 .mas{width:118px;height:118px;margin:14px auto 0;display:block;border:5px solid #fff;border-radius:50%;box-shadow:0 0 0 4px #ff8fb8,0 6px 16px rgba(0,0,0,.25);animation:bob 1.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px) rotate(3deg)}}
 .sub{margin-top:12px;font-size:17px;font-weight:800;color:#2a7ad8}
-.prize{margin-bottom:16px!important;font-size:54px;line-height:1.1;font-weight:900;color:#ff2a70;margin:4px 0;-webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:0 5px 0 #f6c3d6,0 8px 14px rgba(255,40,110,.35);word-break:break-word}
-.prize.sm{font-size:32px}
+.prize{margin-bottom:16px!important;font-family:Roboto,Arial,sans-serif;font-size:48px;line-height:1.12;font-weight:900;color:#f0145a;margin:8px 0;text-shadow:0 2px 0 #fff,0 4px 10px rgba(255,40,110,.18);overflow-wrap:anywhere}
+.prize.sm{font-size:30px}
 .note{font-size:14px;color:#3a86d8;font-weight:700;margin:6px 6px 14px}
 .btn{display:inline-block;border:0;color:#fff;font:inherit;font-size:21px;font-weight:900;padding:13px 40px;border-radius:40px;background:linear-gradient(#ff7eae,#f0307a);box-shadow:0 5px 0 #c01a5c,0 10px 18px rgba(240,48,122,.4);-webkit-text-stroke:.5px #c01a5c;text-shadow:0 2px 0 #c01a5c}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c01a5c}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30}
-.set{width:86%;max-width:400px}
+.set{width:88%;max-width:400px;padding:0 20px 24px}.set .row{font-family:Roboto,Arial,sans-serif;font-weight:800;min-height:54px;box-sizing:border-box}.set h3{font-family:Roboto,Arial,sans-serif;font-weight:900;letter-spacing:-.3px}.btn{font-family:Roboto,Arial,sans-serif;font-weight:900;letter-spacing:.1px}.x{display:flex;align-items:center;justify-content:center;line-height:1}
 .set h3{margin:14px 0 10px;font-size:24px;font-weight:900;color:#1b6fd0}
 .row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:13px 16px;margin:9px 0;font-weight:800;font-size:16px;box-shadow:0 2px 6px rgba(40,120,200,.18)}
 .sw{width:54px;height:30px;border-radius:30px;background:#c4d6e8;position:relative;transition:.2s}
 .sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:.2s}
 .sw.on{background:#f0307a}.sw.on:after{left:27px}
 .ver{color:#5a8fc8;font-weight:700}
-.hl{max-height:52vh;overflow:auto;text-align:left;-webkit-overflow-scrolling:touch}.hi{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;margin:7px 0;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(40,120,200,.15)}.hi b{color:#f0145a}.hi span{color:#5a8fc8;font-size:13px;font-weight:700;white-space:nowrap}.he{text-align:center;color:#5a8fc8;font-weight:700;padding:18px 0}
+.hl{max-height:52vh;overflow:auto;text-align:left;-webkit-overflow-scrolling:touch}.hi{display:flex;font-family:Roboto,Arial,sans-serif;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;margin:7px 0;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(40,120,200,.15)}.hi b{color:#f0145a}.hi span{color:#5a8fc8;font-size:13px;font-weight:700;white-space:nowrap}.he{text-align:center;color:#5a8fc8;font-weight:700;padding:18px 0}
 .x{position:absolute;right:10px;top:-8px;width:36px;height:36px;border-radius:50%;background:#ff4a86;border:3px solid #fff;color:#fff;font-size:20px;font-weight:900;line-height:30px;text-align:center}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(20,80,160,.92);color:#fff;padding:10px 20px;border-radius:30px;font-weight:700;font-size:14px;z-index:40;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
@@ -62,15 +62,19 @@ html,body{margin:0;height:100%;background:#9fd3f5;overflow:hidden;touch-action:m
 <div class="ov" id="hov"><div class="card set"><span class="x" id="hx">×</span><h3>Lịch sử quay</h3><div class="hl" id="hl"></div><button class="btn" id="hclr" style="font-size:15px;padding:10px 24px;margin-top:6px">Xóa lịch sử</button></div></div>
 <div id="toast"></div>
 <script>
-const APP_VERSION='1.1.0';
+const APP_VERSION='1.2.0';
 // ===== CẤU HÌNH TỈ LỆ (tổng không cần = 100) — thứ tự theo chiều kim đồng hồ từ ô trên cùng =====
 // Sửa tên quà (t) và tỉ lệ (w) ở đây — vòng quay SVG tự vẽ lại theo danh sách này (tối thiểu 2 ô, khuyến nghị 8)
 const PRIZES=[{t:'10K',w:5},{t:'20K',w:30},{t:'30K',w:10},{t:'50K',w:3},{t:'100K',w:1},{t:'200K',w:1},{t:'Lấy cao răng miễn phí',w:30,sm:1},{t:'Giảm 10% Răng Sứ',w:20,sm:1}];
-const W=992,H=1586,$=id=>document.getElementById(id),st=$('stage');
+const W=900,H=1950,$=id=>document.getElementById(id),st=$('stage');
 const place=(el,x,y,w,h,c)=>{el.style.left=(c?x-w/2:x)/W*100+'%';el.style.top=(c?y-h/2:y)/H*100+'%';el.style.width=w/W*100+'%';el.style.height=h/H*100+'%'};
-place($('wheel'),140,454,716,716);place($('hub'),498,812,184,184,1);place($('hist'),128,22,92,92);place($('ptr'),430,375,135,130);place($('hit'),498,812,170,170,1);place($('gear'),22,22,92,92);
+const CX=450,CY=930;
+place($('wheel'),92,CY-358,716,716);place($('hub'),CX,CY,176,176,1);
+place($('ptr'),382,CY-438,136,130);place($('hit'),CX,CY,168,168,1);
+place($('gear'),210,1770,82,82);place($('hist'),450,1770,82,82);
 $('ptr').style.transformOrigin=((497-430)/135*100)+'% '+((405-375)/130*100)+'%';
-[[353,465],[641,465],[845,675],[845,958],[641,1162],[353,1162],[147,958],[142,675]].forEach((p,i)=>{const d=document.createElement('div');d.className='lt'+(i%2?' b':'');place(d,p[0],p[1],78,78,1);d.style.left=p[0]/W*100+'%';d.style.top=p[1]/H*100+'%';st.appendChild(d)});
+for(let i=0;i<24;i++){const a=(i/24)*Math.PI*2-Math.PI/2,d=document.createElement('div');d.className='lt'+(i%2?' b':'');const x=CX+375*Math.cos(a),y=CY+375*Math.sin(a);place(d,x,y,42,42,1);st.appendChild(d)}
+const musicBtn=document.createElement('div');musicBtn.id='musicBtn';musicBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';st.appendChild(musicBtn);place(musicBtn,690,1770,82,82);
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);st.style.width=W*s+'px';st.style.height=H*s+'px';st.style.fontSize=W*s/100+'px';snowResize()}
 addEventListener('resize',fit);
 // ===== Cài đặt lưu trữ =====
@@ -95,7 +99,7 @@ function winSounds(){if(!cfg.sfx||!ac)return;const t=ac.currentTime+.05;[0,.28,.
 const E=64,F=65,G=67,C=60,D=62,A=69,B=71;
 const T1=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2],[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[E,.5],[E,.5],[G,1],[G,1],[F,1],[D,1],[C,4]];
 const T2=[[67,1],[72,1],[72,.5],[74,.5],[72,.5],[71,.5],[69,1],[69,1],[69,1],[74,1],[74,.5],[76,.5],[74,.5],[72,.5],[71,1],[67,1],[67,1],[76,1],[76,.5],[77,.5],[76,.5],[74,.5],[72,1],[69,1],[67,.5],[67,.5],[69,1],[74,1],[71,1],[72,3]];
-function startMusic(){stopMusic();if(!cfg.music||!ac)return;mg=ac.createGain();mg.gain.value=.16;mg.connect(ac.destination);const g=mg,bt=.34;let t=ac.currentTime+.2;
+function startMusic(){stopMusic();if(!cfg.music||!ac||ac.state!=='running')return;mg=ac.createGain();mg.gain.value=.18;mg.connect(ac.destination);const g=mg,bt=.34;let t=ac.currentTime+.2;
  [T1,T2].forEach(tn=>{tn.forEach(([m,b],i)=>{const d=b*bt;note(g,m+12,t,d*1.6,'sine',.5);note(g,m+24,t,d*.8,'triangle',.12);if(i%4==0)note(g,m-12,t,bt*3,'sine',.25);t+=d});t+=bt*2});
  mTimer=setTimeout(startMusic,(t-ac.currentTime)*1000)}
 function stopMusic(){clearTimeout(mTimer);if(mg){const o=mg;o.gain.cancelScheduledValues(0);o.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>o.disconnect(),400);mg=null}}
@@ -108,11 +112,12 @@ function buildWheel(){const n=PRIZES.length,S=360/n,R=346,rad=Math.PI/180,pt=(r,
  const gr=(id,a,b)=>'<radialGradient id="'+id+'" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="346"><stop offset=".1" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></radialGradient>';
  let h='<defs>'+gr('gp','#ffe2ed','#f8b9d1')+gr('gw','#ffffff','#ffe5ef')+'<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd3e5"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="1.6" flood-color="#d8195f" flood-opacity=".35"/></filter></defs><circle r="352" fill="none" stroke="url(#gr)" stroke-width="13"/><circle r="345.5" fill="none" stroke="#ffc2da" stroke-width="1.5"/>';
  for(let i=0;i<n;i++)h+='<path d="M0 0L'+pt(R,(i-.5)*S)+'A'+R+' '+R+' 0 0 1 '+pt(R,(i+.5)*S)+'Z" fill="url(#'+(i%2?'gw':'gp')+')" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>';
- PRIZES.forEach((p,i)=>{const th=i*S,money=/^\d+\s?[KkMm]$/.test(p.t.trim());let lines=[p.t.trim()];
-  if(!money){const w=lines[0].split(/\s+/);if(w.length>1&&lines[0].length>8){let b=1,bd=1e9;for(let k=1;k<w.length;k++){const d=Math.abs(w.slice(0,k).join(' ').length-w.slice(k).join(' ').length);if(d<bd){bd=d;b=k}}lines=[w.slice(0,b).join(' '),w.slice(b).join(' ')]}}
-  let rot=0;if(th%90){let r=th>180?th-360:th;if(r>90)r-=180;if(r<-90)r+=180;rot=r*.9}
-  const rr=money?248:236,fs=money?66:31,st=money?'fill="#f0145a" stroke="#fff" stroke-width="7" filter="url(#sh)"':'fill="#1f56e0" stroke="#fff" stroke-width="4.5"';
-  h+='<text transform="translate('+pt(rr,th)+') rotate('+rot.toFixed(1)+')" text-anchor="middle" dominant-baseline="central" font-size="'+fs+'" '+st+' paint-order="stroke" stroke-linejoin="round">'+lines.map((l,k)=>'<tspan x="0" dy="'+(k?'1.15em':(-(lines.length-1)*.575)+'em')+'">'+l.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</tspan>').join('')+'</text>'});
+ PRIZES.forEach((p,i)=>{const th=i*S,money=/^\\d+\\s?[KkMm]$/.test(p.t.trim());let lines=[p.t.trim()];
+  if(!money){const words=p.t.trim().split(/\\s+/);if(words.length>1){let best=1,score=1e9;for(let k=1;k<words.length;k++){const a=words.slice(0,k).join(' '),b=words.slice(k).join(' '),d=Math.max(a.length,b.length)*1+Math.abs(a.length-b.length)*.35;if(d<score){score=d;best=k}}lines=[words.slice(0,best).join(' '),words.slice(best).join(' ')]}}
+  let rot=0;if(th%90){let r=th>180?th-360:th;if(r>90)r-=180;if(r<-90)r+=180;rot=r}
+  const rr=money?250:230,fs=money?58:(lines.some(x=>x.length>13)?22:27);
+  const safe=lines.map(x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;'));
+  h+='<text transform="translate('+pt(rr,th)+') rotate('+rot.toFixed(1)+')" text-anchor="middle" dominant-baseline="central" font-family="Roboto,Arial,sans-serif" font-weight="900" font-size="'+fs+'" fill="#e91e63" stroke="#fff" stroke-width="5" paint-order="stroke fill" stroke-linejoin="round" letter-spacing="-1">'+safe.map((l,k)=>'<tspan x="0" dy="'+(k?'1.08em':(-(lines.length-1)*.54)+'em')+'" textLength="'+Math.min(154,Math.max(35,l.length*fs*.53)).toFixed(0)+'" lengthAdjust="spacingAndGlyphs">'+l+'</tspan>').join('')+'</text>'});
  $('wheel').innerHTML=h}
 buildWheel();
 const STEP=360/PRIZES.length;
@@ -144,8 +149,8 @@ $('ok').onclick=()=>{$('pop').classList.remove('on');parts=[];fc.clearRect(0,0,f
 // ===== Cài đặt =====
 $('gear').onclick=()=>{unlock();$('set').classList.add('on')};$('hist').onclick=()=>{unlock();showHist()};$('hx').onclick=()=>$('hov').classList.remove('on');$('hclr').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử quay?')){localStorage.removeItem('mvqmm_hist');showHist()}};
 $('sx').onclick=()=>$('set').classList.remove('on');
-$('rm').onclick=()=>{unlock();cfg.music=!cfg.music;save();syncSw();cfg.music?(musicStarted=true,startMusic()):stopMusic()};
-$('rs').onclick=()=>{cfg.sfx=!cfg.sfx;save();syncSw()};
+$('rm').onclick=()=>{initAudio();cfg.music=!cfg.music;save();syncSw();if(cfg.music){ac.resume().then(()=>{musicStarted=true;startMusic()}).catch(()=>{})}else{musicStarted=false;stopMusic()}};
+$('rs').onclick=()=>{cfg.sfx=!cfg.sfx;save();syncSw()};$('musicBtn').onclick=()=>{$('rm').click()};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
 // ===== Tự động cập nhật (Service Worker) =====
 let reg;
