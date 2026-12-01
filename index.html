@@ -102,9 +102,9 @@ html,body{
 
 #snow{position:fixed;inset:0;pointer-events:none;z-index:4}
 
-/* Thanh nút điều khiển bên dưới (chỉ UI icon phẳng, không text, không drop-shadow) */
+/* Thanh nút điều khiển bên dưới (căn lùi xuống cân đối với khoảng trống phía dưới) */
 #dock{
-  position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));
+  position:fixed;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) - 16px));
   transform:translateX(-50%);z-index:8;
   display:flex;align-items:center;justify-content:center;gap:14px;
   padding:7px 14px;border-radius:999px;
@@ -179,7 +179,7 @@ html,body{
   word-break:break-word;
 }
 .prize.sm{
-  font-size:26px;line-height:1.26;letter-spacing:0;
+  font-size:25px;line-height:1.26;letter-spacing:0;
 }
 
 /* Nút bấm chính chuẩn Roboto Bold */
@@ -254,7 +254,7 @@ html,body{
 .he{text-align:center;color:#5289c7;font-weight:700;font-size:15px;padding:22px 0}
 
 #toast{
-  position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));
+  position:fixed;left:50%;bottom:calc(max(14px,calc(env(safe-area-inset-bottom) - 16px)) + 68px);
   transform:translateX(-50%);background:rgba(16,72,148,.94);color:#ffffff;
   padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;
   z-index:40;opacity:0;transition:.28s;pointer-events:none;white-space:nowrap;
@@ -334,17 +334,17 @@ html,body{
 <div id="toast"></div>
 
 <script>
-const APP_VERSION='1.3.0';
-// ===== CẤU HÌNH TỈ LỆ (tổng không cần = 100) — thứ tự theo chiều kim đồng hồ từ ô trên cùng =====
+const APP_VERSION='1.4.0';
+// ===== CẤU HÌNH TỈ LỆ (tổng = 100) - thứ tự theo chiều kim đồng hồ từ ô trên cùng =====
 const PRIZES=[
   {t:'10K',w:5},
   {t:'20K',w:30},
-  {t:'30K',w:10},
-  {t:'50K',w:3},
-  {t:'100K',w:1},
-  {t:'200K',w:1},
-  {t:'Lấy cao răng miễn phí',w:30,sm:1},
-  {t:'Giảm 10% Răng Sứ',w:20,sm:1}
+  {t:'50K',w:0.5},
+  {t:'-10% răng sứ thẩm mỹ',w:20,sm:1,lines:['-10% răng sứ','thẩm mỹ']},
+  {t:'20K',w:30},
+  {t:'10K',w:5},
+  {t:'Free chăm sóc TQ 1 năm',w:9,sm:1,lines:['Free chăm sóc','TQ 1 năm']},
+  {t:'50K',w:0.5}
 ];
 
 const W=992,H=1586,CX=496.5,CY=813.5,RW=361,R_LED=385;
@@ -380,13 +380,13 @@ for(let i=0;i<8;i++){
 // Tối ưu tỉ lệ hiển thị liền lạc cho iPhone 19.5:9 và các màn hình khác
 function fit(){
   const vw=innerWidth,vh=innerHeight;
-  const dockReserve=Math.max(72,vh*0.08);
+  const dockReserve=Math.max(66,vh*0.072);
   const availH=Math.max(320,vh-dockReserve);
   const s=Math.min(vw/W,availH/H);
   const sw=W*s,sh=H*s;
   st.style.width=sw+'px';
   st.style.height=sh+'px';
-  const topPos=Math.max(0,(availH-sh)*0.55);
+  const topPos=Math.max(0,(availH-sh)*0.48);
   st.style.top=topPos+'px';
   st.style.fontSize=sw/100+'px';
   snowResize();
@@ -543,7 +543,7 @@ document.addEventListener('visibilitychange',()=>{
   }
 });
 
-// ===== Vẽ vòng quay SVG cân đối, font Roboto Bold đồng nhất, hướng kiểu chữ 30K =====
+// ===== Vẽ vòng quay SVG cân đối, font Roboto Bold đồng nhất =====
 function buildWheel(){
   const n=PRIZES.length,S=360/n,R=354,rad=Math.PI/180;
   const pt=(r,a)=>(r*Math.sin(a*rad)).toFixed(2)+' '+(-r*Math.cos(a*rad)).toFixed(2);
@@ -565,8 +565,8 @@ function buildWheel(){
     const th=(i*S)%360;
     const raw=p.t.trim();
     const money=/^\d+\s?[KkMm]$/.test(raw);
-    let lines=[raw];
-    if(!money){
+    let lines=Array.isArray(p.lines)?p.lines:[raw];
+    if(!Array.isArray(p.lines)&&!money){
       const w=raw.split(/\s+/);
       if(w.length>1&&raw.length>8){
         let b=1,bd=1e9;
@@ -578,13 +578,13 @@ function buildWheel(){
       }
     }
     const rot=th<=180?(th-90):(th-270);
-    const rr=224;
-    const fs=money?56:25;
-    const sw=money?6.5:5.5;
+    const rr=money?224:228;
+    const fs=money?56:23;
+    const sw=money?6.5:5.2;
     const fill=money?'#f0145a':'#1458d6';
     const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
     h+='<text transform="translate('+pt(rr,th)+') rotate('+rot.toFixed(1)+')" text-anchor="middle" dominant-baseline="central" font-family="Roboto, sans-serif" font-weight="900" font-size="'+fs+'" fill="'+fill+'" stroke="#ffffff" stroke-width="'+sw+'" paint-order="stroke" stroke-linejoin="round" filter="url(#sh)">'
-      +lines.map((l,k)=>'<tspan x="0" dy="'+(k?'1.18em':(-(lines.length-1)*.59)+'em')+'">'+esc(l)+'</tspan>').join('')
+      +lines.map((l,k)=>'<tspan x="0" dy="'+(k?'1.22em':(-(lines.length-1)*.61)+'em')+'">'+esc(l)+'</tspan>').join('')
       +'</text>';
   });
   $('wheel').innerHTML=h;
