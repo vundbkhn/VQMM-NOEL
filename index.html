@@ -14,11 +14,11 @@ html,body{
   margin:0;width:100%;height:100%;overflow:hidden;
   touch-action:manipulation;-webkit-user-select:none;user-select:none;
   font-family:'Roboto',-apple-system,BlinkMacSystemFont,sans-serif;
-  background:#58b3f2;
+  background:#eef8ff;
 }
 /* Nền liền lạc full màn hình iPhone 19.5:9 */
 #backdrop{
-  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  position:fixed;top:0;left:0;right:0;height:var(--fh,100%);z-index:0;pointer-events:none;overflow:hidden;
   background:linear-gradient(180deg,
     #389be8 0%,
     #58b3f2 16%,
@@ -68,8 +68,8 @@ html,body{
 #stage{
   position:fixed;left:50%;transform:translateX(-50%);z-index:1;
   background:url(bg.jpg) center/100% 100% no-repeat;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 3.2%,#000 94.5%,transparent 100%);
-  mask-image:linear-gradient(to bottom,transparent 0%,#000 3.2%,#000 94.5%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 1.6%,#000 95%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 1.6%,#000 95%,transparent 100%);
 }
 #stage>*{position:absolute}
 #wheel{will-change:transform;shape-rendering:geometricPrecision}
@@ -100,11 +100,11 @@ html,body{
   50%{opacity:1;transform:translate(-50%,-50%) scale(1.16)}
 }
 
-#snow{position:fixed;inset:0;pointer-events:none;z-index:4}
+#snow{position:fixed;top:0;left:0;width:100%;height:var(--fh,100%);pointer-events:none;z-index:4}
 
 /* Thanh nút điều khiển bên dưới (căn lùi xuống cân đối với khoảng trống phía dưới) */
 #dock{
-  position:fixed;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) - 16px));
+  position:fixed;left:50%;bottom:calc(max(14px,calc(env(safe-area-inset-bottom) - 16px)) - var(--off,0px));
   transform:translateX(-50%);z-index:8;
   display:flex;align-items:center;justify-content:center;gap:14px;
   padding:7px 14px;border-radius:999px;
@@ -138,7 +138,7 @@ html,body{
 
 /* Lớp phủ Popup */
 .ov{
-  position:fixed;inset:0;background:rgba(14,58,118,.58);
+  position:fixed;top:0;left:0;right:0;height:var(--fh,100%);background:rgba(14,58,118,.58);
   display:none;align-items:center;justify-content:center;padding:16px;
   z-index:20;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
 }
@@ -254,7 +254,7 @@ html,body{
 .he{text-align:center;color:#5289c7;font-weight:700;font-size:15px;padding:22px 0}
 
 #toast{
-  position:fixed;left:50%;bottom:calc(max(14px,calc(env(safe-area-inset-bottom) - 16px)) + 68px);
+  position:fixed;left:50%;bottom:calc(max(14px,calc(env(safe-area-inset-bottom) - 16px)) + 68px - var(--off,0px));
   transform:translateX(-50%);background:rgba(16,72,148,.94);color:#ffffff;
   padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;
   z-index:40;opacity:0;transition:.28s;pointer-events:none;white-space:nowrap;
@@ -263,7 +263,7 @@ html,body{
 #toast.on{opacity:1}
 
 /* Lớp pháo giấy: trước đây thiếu CSS nên bị nền che mất */
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+#fx{position:fixed;top:0;left:0;width:100%;height:var(--fh,100%);pointer-events:none;z-index:30}
 input{font-family:'Roboto',-apple-system,sans-serif;-webkit-user-select:text;user-select:text}
 
 /* Popup chỉnh quà & tỉ lệ */
@@ -371,7 +371,7 @@ input{font-family:'Roboto',-apple-system,sans-serif;-webkit-user-select:text;use
 <div id="toast"></div>
 
 <script>
-const APP_VERSION='1.5.0';
+const APP_VERSION='1.5.1';
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 // ===== QUÀ & TỈ LỆ MẶC ĐỊNH (theo chiều kim đồng hồ từ ô trên cùng) =====
@@ -439,20 +439,44 @@ if(/[?&]debug/.test(location.search)){
 }
 
 // Tối ưu tỉ lệ hiển thị liền lạc cho iPhone 19.5:9 và các màn hình khác
+let VH=innerHeight;
+// Đo vùng an toàn (tai thỏ / thanh home) bằng 1 phần tử ẩn
+const probe=document.createElement('div');
+probe.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px) 0';
+document.body.appendChild(probe);
+const isStandalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const safe=()=>{const c=getComputedStyle(probe);return[parseFloat(c.paddingTop)||0,parseFloat(c.paddingBottom)||0]};
+// iPhone chạy dạng app (Thêm vào Màn hình chính) đôi khi báo innerHeight thiếu đúng phần thanh trạng thái
+// -> app bị lệch lên trên và hở 1 dải ở đáy. Bù lại tối đa bằng vùng an toàn, không vượt quá chiều cao màn hình.
+function fullH(sat,sab){
+  let h=innerHeight;
+  if(isStandalone()&&innerHeight>innerWidth){
+    const longSide=Math.max(screen.width,screen.height);
+    h=Math.max(h,Math.min(longSide,h+sat+sab));
+  }
+  return h;
+}
 function fit(){
-  const vw=innerWidth,vh=innerHeight;
-  const dockReserve=Math.max(66,vh*0.072);
-  const availH=Math.max(320,vh-dockReserve);
+  const [sat,sab]=safe();
+  const vw=innerWidth,vh=fullH(sat,sab);
+  VH=vh;
+  const de=document.documentElement.style;
+  de.setProperty('--fh',vh+'px');
+  de.setProperty('--off',Math.max(0,vh-innerHeight)+'px');
+  const dockH=$('dock').offsetHeight||60;
+  const dockReserve=dockH+Math.max(14,sab-16)+6;
+  // Vùng hiển thị = từ đáy thanh trạng thái tới ngay trên thanh nút; đặt sân khấu ở GIỮA vùng này
+  const availH=Math.max(320,vh-dockReserve-sat);
   const s=Math.min(vw/W,availH/H);
   const sw=W*s,sh=H*s;
   st.style.width=sw+'px';
   st.style.height=sh+'px';
-  const topPos=Math.max(0,(availH-sh)*0.48);
-  st.style.top=topPos+'px';
+  st.style.top=(sat+Math.max(0,(availH-sh)/2))+'px';
   st.style.fontSize=sw/100+'px';
   snowResize();
 }
-addEventListener('resize',fit);
+['resize','orientationchange','pageshow'].forEach(e=>addEventListener(e,fit));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fit()});
 
 // ===== Cài đặt lưu trữ & đồng bộ UI =====
 const cfg=Object.assign({music:true,sfx:true},lsGet('mvqmm',{}));
@@ -723,11 +747,11 @@ function showWin(i){
 }
 function burst(){
   fx.width=innerWidth*devicePixelRatio;
-  fx.height=innerHeight*devicePixelRatio;
+  fx.height=VH*devicePixelRatio;
   const cols=['#eb175d','#ffd84a','#3fa0f0','#ffffff','#7be0ff','#ff9ac0'];
   for(let b=0;b<3;b++){
     setTimeout(()=>{
-      const x=innerWidth*(.2+Math.random()*.6),y=innerHeight*(.22+Math.random()*.2);
+      const x=innerWidth*(.2+Math.random()*.6),y=VH*(.22+Math.random()*.2);
       for(let k=0;k<65;k++){
         const a=Math.random()*6.28,s=3+Math.random()*7;
         parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,c:cols[k%6],r:3+Math.random()*4,l:1,rot:Math.random()*6});
@@ -737,7 +761,7 @@ function burst(){
   cancelAnimationFrame(raf);
   (function f(){
     fc.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-    fc.clearRect(0,0,innerWidth,innerHeight);
+    fc.clearRect(0,0,innerWidth,VH);
     parts=parts.filter(p=>p.l>0);
     parts.forEach(p=>{
       p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.985;p.l-=.008;p.rot+=.2;
@@ -883,11 +907,13 @@ const dot=document.createElement('canvas');dot.width=dot.height=32;
   q.fillStyle=g;q.fillRect(0,0,32,32);
 })();
 function snowResize(){
-  sc.width=innerWidth*devicePixelRatio;
-  sc.height=innerHeight*devicePixelRatio;
+  const cw=Math.round(innerWidth*devicePixelRatio),ch=Math.round(VH*devicePixelRatio);
+  if(sc.width===cw&&sc.height===ch&&fl.length)return;
+  sc.width=cw;
+  sc.height=ch;
   fl=Array.from({length:75},()=>({
     x:Math.random()*innerWidth,
-    y:Math.random()*innerHeight,
+    y:Math.random()*VH,
     r:1.5+Math.random()*3.4,
     v:.55+Math.random()*1.35,
     p:Math.random()*6,
@@ -900,15 +926,15 @@ function sn(ts){
   if(document.hidden||ts-sLast<30)return;
   sLast=ts;
   sx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-  sx.clearRect(0,0,innerWidth,innerHeight);
+  sx.clearRect(0,0,innerWidth,VH);
   fl.forEach(f=>{
     f.y+=f.v*2;f.p+=.04;f.x+=Math.sin(f.p)*1.1;
-    if(f.y>innerHeight+6){f.y=-6;f.x=Math.random()*innerWidth}
+    if(f.y>VH+6){f.y=-6;f.x=Math.random()*innerWidth}
     const d=f.r*2.9;
     sx.globalAlpha=f.a;
     sx.drawImage(dot,f.x-d/2,f.y-d/2,d,d);
   });
 }
 requestAnimationFrame(sn);
-fit();
+fit();setTimeout(fit,300);setTimeout(fit,1200);
 </script></body></html>
