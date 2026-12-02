@@ -67,37 +67,42 @@ html,body{
 /* Sân khấu chính hòa mượt vào nền */
 #stage{
   position:fixed;left:50%;transform:translateX(-50%);z-index:1;
+}
+#stage>*{position:absolute}
+#bgl{
+  left:0;top:0;width:100%;height:100%;pointer-events:none;
   background:url(bg.jpg) center/100% 100% no-repeat;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 1.6%,#000 95%,transparent 100%);
   mask-image:linear-gradient(to bottom,transparent 0%,#000 1.6%,#000 95%,transparent 100%);
 }
-#stage>*{position:absolute}
 #wheel{will-change:transform;shape-rendering:geometricPrecision}
 #wheel text{font-family:'Roboto',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:900}
 #hub{pointer-events:none}
 #ptr{will-change:transform;pointer-events:none}
-#hit{
-  border-radius:50%;cursor:pointer;
-  animation:pulse 1.6s ease-in-out infinite;
-  box-shadow:0 0 0 0 rgba(255,255,255,.75);
+#hit{border-radius:50%;cursor:pointer}
+#hit::after{
+  content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;pointer-events:none;
+  border:.45em solid rgba(255,255,255,.8);
+  animation:pulse 1.6s ease-out infinite;will-change:transform,opacity;
 }
-#hit.off{animation:none}
+#hit.off::after{animation:none;opacity:0}
 @keyframes pulse{
-  0%{box-shadow:0 0 0 0 rgba(255,255,255,.78)}
-  100%{box-shadow:0 0 0 4.5em rgba(255,255,255,0)}
+  0%{transform:scale(1);opacity:.85}
+  100%{transform:scale(1.5);opacity:0}
 }
 
 /* Bóng đèn viền vòng quay đều tăm tắp */
 .lt{
-  border-radius:50%;transform:translate(-50%,-50%);
+  border-radius:50%;transform:translate3d(-50%,-50%,0);
   background:radial-gradient(circle,#ffffff 0%,#fff69e 30%,rgba(255,214,56,.7) 56%,rgba(255,214,56,0) 76%);
   animation:bl 1s ease-in-out infinite;pointer-events:none;
+  will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden;
 }
 .lt.b{animation-delay:-.5s}
 .fast .lt{animation-duration:.28s}
 @keyframes bl{
-  0%,100%{opacity:.22;transform:translate(-50%,-50%) scale(.72)}
-  50%{opacity:1;transform:translate(-50%,-50%) scale(1.16)}
+  0%,100%{opacity:.22;transform:translate3d(-50%,-50%,0) scale(.72)}
+  50%{opacity:1;transform:translate3d(-50%,-50%,0) scale(1.16)}
 }
 
 #snow{position:fixed;top:0;left:0;width:100%;height:var(--fh,100%);pointer-events:none;z-index:4}
@@ -295,6 +300,7 @@ input{font-family:'Roboto',-apple-system,sans-serif;-webkit-user-select:text;use
 </div>
 
 <div id="stage">
+ <div id="bgl"></div>
  <svg id="wheel" xmlns="http://www.w3.org/2000/svg" viewBox="-361 -361 722 722"></svg>
  <img id="hub" src="hub.png" alt="" draggable="false">
  <img id="ptr" src="pointer.png" alt="" draggable="false">
@@ -371,7 +377,7 @@ input{font-family:'Roboto',-apple-system,sans-serif;-webkit-user-select:text;use
 <div id="toast"></div>
 
 <script>
-const APP_VERSION='1.5.3';
+const APP_VERSION='1.5.4';
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 // ===== QUÀ & TỈ LỆ MẶC ĐỊNH (theo chiều kim đồng hồ từ ô trên cùng) =====
@@ -511,8 +517,10 @@ function silentWav(){
   return 'data:audio/wav;base64,'+btoa(bin);
 }
 function keepAlive(){
+  if(document.hidden)return;
   try{
-    if(!keep){keep=new Audio(silentWav());keep.loop=true;keep.setAttribute('playsinline','');keep.volume=.01}
+    if(!keep){keep=new Audio(silentWav());keep.loop=true;keep.setAttribute('playsinline','');keep.setAttribute('x-webkit-airplay','deny');keep.disableRemotePlayback=true;keep.volume=.01}
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
     if(keep.paused)keep.play().catch(()=>{});
   }catch(e){}
 }
@@ -628,7 +636,7 @@ function stopMusic(){
 function unlock(){
   const ctx=ensureCtx();
   if(!ctx)return;
-  if(!ctx.onstatechange)ctx.onstatechange=()=>{if(ctx.state==='running'&&cfg.music&&(!musicActive||!mg))startMusic()};
+  if(!ctx.onstatechange)ctx.onstatechange=()=>{if(!document.hidden&&ctx.state==='running'&&cfg.music&&(!musicActive||!mg))startMusic()};
   const onReady=()=>{
     if(cfg.music&&(!musicActive||!mg)){
       startMusic();
@@ -643,18 +651,33 @@ function unlock(){
 ['touchstart','touchend','pointerdown','mousedown','keydown','click'].forEach(ev=>{
   addEventListener(ev,unlock,{passive:true});
 });
-document.addEventListener('visibilitychange',()=>{
+// Thoát app / khoá máy / chuyển app: huỷ hẳn nhạc, thẻ audio im lặng và phiên audio
+// để iOS không còn coi app đang phát nhạc (không hiện điều khiển trên màn hình khoá).
+function audioOff(){
+  clearInterval(mTimer);mTimer=null;musicActive=false;
+  if(mg){try{mg.gain.cancelScheduledValues(0);mg.gain.value=0;mg.disconnect()}catch(e){}mg=null}
+  try{if(keep){keep.pause();keep.removeAttribute('src');keep.load();keep=null}}catch(e){}
+  try{
+    if(navigator.mediaSession){
+      navigator.mediaSession.playbackState='none';
+      navigator.mediaSession.metadata=null;
+      ['play','pause','stop','seekbackward','seekforward','previoustrack','nexttrack'].forEach(a=>{try{navigator.mediaSession.setActionHandler(a,null)}catch(e){}});
+    }
+  }catch(e){}
+  try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
+  if(ac){ac.suspend().catch(()=>{})}
+}
+function audioOn(){
   if(!ac)return;
-  if(document.hidden){
-    ac.suspend().catch(()=>{});
-    if(keep)keep.pause();
-  }else{
-    keepAlive();
-    ac.resume().then(()=>{
-      if(cfg.music&&(!musicActive||!mg))startMusic();
-    }).catch(()=>{});
-  }
-});
+  keepAlive();
+  ac.resume().then(()=>{
+    if(cfg.music&&(!musicActive||!mg))startMusic();
+  }).catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{document.hidden?audioOff():audioOn()});
+addEventListener('pagehide',audioOff);
+addEventListener('pageshow',e=>{if(!document.hidden)audioOn()});
+document.addEventListener('freeze',audioOff);
 
 // ===== Vẽ vòng quay SVG cân đối, font Roboto Bold đồng nhất =====
 function buildWheel(){
