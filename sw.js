@@ -1,5 +1,5 @@
 // Mỗi lần cập nhật: đổi VERSION ở đây VÀ APP_VERSION trong index.html
-const VERSION='1.5.1',PREFIX='merden-vqmm-',CACHE=PREFIX+VERSION,FONTS='merden-fonts';
+const VERSION='1.5.2',PREFIX='merden-vqmm-',CACHE=PREFIX+VERSION,FONTS='merden-fonts';
 const ASSETS=['./','index.html','manifest.webmanifest','bg.jpg','hub.png','pointer.png','mascot.png','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 

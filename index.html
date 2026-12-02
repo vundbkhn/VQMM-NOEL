@@ -104,7 +104,7 @@ html,body{
 
 /* Thanh nút điều khiển bên dưới (căn lùi xuống cân đối với khoảng trống phía dưới) */
 #dock{
-  position:fixed;left:50%;bottom:calc(max(14px,calc(env(safe-area-inset-bottom) - 16px)) - var(--off,0px));
+  position:fixed;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) - 16px));
   transform:translateX(-50%);z-index:8;
   display:flex;align-items:center;justify-content:center;gap:14px;
   padding:7px 14px;border-radius:999px;
@@ -254,7 +254,7 @@ html,body{
 .he{text-align:center;color:#5289c7;font-weight:700;font-size:15px;padding:22px 0}
 
 #toast{
-  position:fixed;left:50%;bottom:calc(max(14px,calc(env(safe-area-inset-bottom) - 16px)) + 68px - var(--off,0px));
+  position:fixed;left:50%;bottom:calc(max(14px,calc(env(safe-area-inset-bottom) - 16px)) + 68px);
   transform:translateX(-50%);background:rgba(16,72,148,.94);color:#ffffff;
   padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;
   z-index:40;opacity:0;transition:.28s;pointer-events:none;white-space:nowrap;
@@ -371,7 +371,7 @@ input{font-family:'Roboto',-apple-system,sans-serif;-webkit-user-select:text;use
 <div id="toast"></div>
 
 <script>
-const APP_VERSION='1.5.1';
+const APP_VERSION='1.5.2';
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 // ===== QUÀ & TỈ LỆ MẶC ĐỊNH (theo chiều kim đồng hồ từ ô trên cùng) =====
@@ -460,13 +460,14 @@ function fit(){
   const [sat,sab]=safe();
   const vw=innerWidth,vh=fullH(sat,sab);
   VH=vh;
+  // Bố cục (sân khấu + thanh nút) tính theo vùng nhìn thấy thật; chỉ lớp nền/tuyết dùng vh đầy đủ
+  const lh=innerHeight;
   const de=document.documentElement.style;
   de.setProperty('--fh',vh+'px');
-  de.setProperty('--off',Math.max(0,vh-innerHeight)+'px');
   const dockH=$('dock').offsetHeight||60;
   const dockReserve=dockH+Math.max(14,sab-16)+6;
   // Vùng hiển thị = từ đáy thanh trạng thái tới ngay trên thanh nút; đặt sân khấu ở GIỮA vùng này
-  const availH=Math.max(320,vh-dockReserve-sat);
+  const availH=Math.max(320,lh-dockReserve-sat);
   const s=Math.min(vw/W,availH/H);
   const sw=W*s,sh=H*s;
   st.style.width=sw+'px';
