@@ -371,7 +371,7 @@ input{font-family:'Roboto',-apple-system,sans-serif;-webkit-user-select:text;use
 <div id="toast"></div>
 
 <script>
-const APP_VERSION='1.5.2';
+const APP_VERSION='1.5.3';
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 // ===== QUÀ & TỈ LỆ MẶC ĐỊNH (theo chiều kim đồng hồ từ ô trên cùng) =====
@@ -496,8 +496,28 @@ $('ver').textContent='v'+APP_VERSION;
 syncSw();
 
 // ===== Âm thanh (WebAudio tổng hợp chạy mượt trên iOS & Android/Desktop) =====
-let ac=null,mg=null,sg=null,mTimer=null,musicActive=false;
+let ac=null,mg=null,sg=null,mTimer=null,musicActive=false,loopEnd=0;
+// iOS: WebAudio mặc định bị tắt tiếng khi gạt công tắc im lặng / chạy dạng app.
+// Đặt audioSession='playback' + phát 1 thẻ <audio> im lặng để iOS coi đây là phát media.
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+let keep=null;
+function silentWav(){
+  const n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b);
+  const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+  w(36,'data');v.setUint32(40,n*2,true);
+  let bin='';new Uint8Array(b).forEach(x=>bin+=String.fromCharCode(x));
+  return 'data:audio/wav;base64,'+btoa(bin);
+}
+function keepAlive(){
+  try{
+    if(!keep){keep=new Audio(silentWav());keep.loop=true;keep.setAttribute('playsinline','');keep.volume=.01}
+    if(keep.paused)keep.play().catch(()=>{});
+  }catch(e){}
+}
 function ensureCtx(){
+  keepAlive();
   if(!ac){
     const Ctx=window.AudioContext||window.webkitAudioContext;
     if(!Ctx)return null;
@@ -588,10 +608,14 @@ function startMusic(){
     });
     t+=bt*1.5;
   });
-  mTimer=setTimeout(()=>{if(cfg.music)startMusic()},Math.max(500,(t-ac.currentTime)*1000));
+  loopEnd=t;
+  mTimer=setInterval(()=>{
+    if(!cfg.music||!ac||ac.state!=='running')return;
+    if(ac.currentTime>=loopEnd-.05)startMusic();
+  },300);
 }
 function stopMusic(){
-  clearTimeout(mTimer);mTimer=null;musicActive=false;
+  clearInterval(mTimer);mTimer=null;musicActive=false;
   if(mg){
     const o=mg;mg=null;
     try{
@@ -604,6 +628,7 @@ function stopMusic(){
 function unlock(){
   const ctx=ensureCtx();
   if(!ctx)return;
+  if(!ctx.onstatechange)ctx.onstatechange=()=>{if(ctx.state==='running'&&cfg.music&&(!musicActive||!mg))startMusic()};
   const onReady=()=>{
     if(cfg.music&&(!musicActive||!mg)){
       startMusic();
@@ -622,7 +647,9 @@ document.addEventListener('visibilitychange',()=>{
   if(!ac)return;
   if(document.hidden){
     ac.suspend().catch(()=>{});
+    if(keep)keep.pause();
   }else{
+    keepAlive();
     ac.resume().then(()=>{
       if(cfg.music&&(!musicActive||!mg))startMusic();
     }).catch(()=>{});
